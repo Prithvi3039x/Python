@@ -28,7 +28,13 @@ marks = np.array([
 # print(np.linspace(0,100,5))
 
 # Mathematical operations
-print(marks + 5)
-print(marks * 2)
-print(marks - 10)
-print(marks / 2)
+# print(marks + 5)
+# print(marks * 2)
+# print(marks - 10)
+# print(marks / 2)
+
+# Aggregation functions
+print(marks.sum())
+print(marks.mean())
+print(marks.min())
+print(marks.max())
