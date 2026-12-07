@@ -27,3 +27,8 @@ marks = np.array([
 # print(np.arange(1,11))
 # print(np.linspace(0,100,5))
 
+# Mathematical operations
+print(marks + 5)
+print(marks * 2)
+print(marks - 10)
+print(marks / 2)
