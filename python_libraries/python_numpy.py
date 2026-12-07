@@ -34,7 +34,11 @@ marks = np.array([
 # print(marks / 2)
 
 # Aggregation functions
-print(marks.sum())
-print(marks.mean())
-print(marks.min())
-print(marks.max())
+# print(marks.sum())
+# print(marks.mean())
+# print(marks.min())
+# print(marks.max())
+
+# Axis operations
+print(marks.mean(axis = 0)) #columns wise approach
+print(marks.mean(axis = 1)) #row wise approach
