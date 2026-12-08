@@ -5,12 +5,12 @@ import numpy as np
 # print(marks)
 
 # create two dimensional array
-marks = np.array([
-    [15,43,44,75,72],
-    [45,35,86,98,12],
-    [56,89,57,63,72],
-    [78,85,96,88,82]
-])
+# marks = np.array([
+#     [15,43,44,75,72],
+#     [45,35,86,98,12],
+#     [56,89,57,63,72],
+#     [78,85,96,88,82]
+# ])
 # print(marks)
 # print(marks.ndim)
 # print(marks.shape)
@@ -40,5 +40,45 @@ marks = np.array([
 # print(marks.max())
 
 # Axis operations
-print(marks.mean(axis = 0)) #columns wise approach
-print(marks.mean(axis = 1)) #row wise approach
+# print(marks.mean(axis = 0)) #columns wise approach
+# print(marks.mean(axis = 1)) #row wise approach
+
+
+print("STUDENT MARKS ANALYSIS")
+students = np.array(["Sneha", "Minakshi", "Darshana", "Dev", "Harshit"])
+marks = np.array([
+    [15,43,44,75,72],
+    [45,35,86,98,12],
+    [56,89,57,63,72],
+    [78,85,96,88,82],
+    [67,87,88,90,54]
+])
+
+print(marks)
+
+stude_avg = marks.mean(axis=0)
+print("average marks of students : ",stude_avg)
+
+failed = (marks < 40).sum(axis=1)
+print("Failed students : ",failed)
+
+sup = students[stude_avg < 50]
+print("students need support :",sup)
+
+max = marks.max(axis=0)
+print("highest marks : ",max)
+
+min = marks.min(axis=0)
+print("highest marks : ",min)
+
+total_marks = marks.sum(axis=1)
+print("Total marks obtained by each student : ",total_marks)
+
+for i in range(len(students)):
+    print(f"{students[i]}:{total_marks[i]}")
+
+stude_avg = marks.mean(axis=1)
+print("student averages :",stude_avg)
+
+topper = students[stude_avg > 75]
+print(topper)
