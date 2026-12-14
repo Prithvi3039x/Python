@@ -24,4 +24,22 @@ print(df[["Name","Python","DSA"]])
 print(df.loc[0])
 print(df.loc[1:3])
 
+### Basic Operations on Dataframe
+# adding a new column
 
+df["Total"] = df["Python"] + df["DSA"] + df["DBMS"] + df["NT"]
+print(df)
+print(df.shape)
+
+# calculate average
+df["Average"] = df[["Python","DSA","DBMS","NT"]].mean(axis=1)
+print(df)
+print(df.shape)
+
+# rename a column
+df.rename(columns={"NT":"Net Tech"},inplace=True)
+print(df)
+
+# delete a column
+df.drop(columns={"Average"},inplace=True)
+print(df)
