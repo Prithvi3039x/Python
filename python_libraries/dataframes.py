@@ -97,29 +97,103 @@ sorted_df = df.sort_values(
 print(sorted_df)
 
 #Handling missing values and duplicate data
-data = {
-    "Name" : ["Rohan","Harshita","Chitra","Rohan","Ameya","Chitra"],
-    "Marks" : [85,75,None,85,None,74],
-    "Attendance" : [72,56,None,85,72,None]
+# data = {
+#     "Name" : ["Rohan","Harshita","Chitra","Rohan","Ameya","Chitra"],
+#     "Marks" : [85,75,None,85,None,74],
+#     "Attendance" : [72,56,None,85,72,None]
+# }
+
+# df = pd.DataFrame(data)
+# print(df)
+
+# # identify missing values
+# print(df.isnull())
+
+# # count the missing values column wise
+# print(df.isnull().sum())
+
+# # remove records containing missing values
+# clean = df.dropna()
+# print(clean)
+
+# # fill the missing values
+# df["Marks"] = df["Marks"].fillna(df["Marks"].mean())
+# df["Attendance"] = df["Attendance"].fillna(df["Attendance"].mean())
+# print(df)
+
+# # identify duplicate records
+# print(df.duplicated(subset=["Name"]))
+
+df["Revenue"] = df["Quantity"] * df["Price"]
+print(df)
+
+# create category based on price
+df["Price_Category"] = df["Price"].apply(
+    lambda x: "Premium" if x > 100
+    else "Medium" if x >= 30
+    else "Budget"
+)
+
+print(df[["Product","Price","Price_Category"]])
+print("\n")
+df["Discount"] = df["Price"] * 0.10
+df["Disc_Price"] = df["Price"] - df["Discount"]
+print(
+    df[[
+        "Product",
+        "Price",
+        "Discount",
+        "Disc_Price"
+    ]]
+)
+print("\n")
+
+disc_rates = {
+    "Electronics" :0.10,
+    "Furniture" : 0.15,
+    "Office Supplies" : 0.15,
+    "Stationery" : 0.08
 }
 
-df = pd.DataFrame(data)
-print(df)
+df["Discount_Rate"] = df["Category"].map(disc_rates)
+df["Final_Price"] = (df["Price"] * (1-df["Discount_Rate"]))
 
-# identify missing values
-print(df.isnull())
+print(
+    df[[
+        "Product",
+        "Category",
+        "Price",
+        "Discount_Rate",
+        "Final_Price"
+    ]]
+)
+print("\n")
 
-# count the missing values column wise
-print(df.isnull().sum())
+# calculate the revenue categorywise
+category_sales = df.groupby("Category")["Revenue"].sum()
+print(category_sales)
+print("\n")
 
-# remove records containing missing values
-clean = df.dropna()
-print(clean)
+# calculate total quantity sold by category
+category_qty = df.groupby("Category")["Quantity"].sum()
+print(category_qty)
+print("\n")
 
-# fill the missing values
-df["Marks"] = df["Marks"].fillna(df["Marks"].mean())
-df["Attendance"] = df["Attendance"].fillna(df["Attendance"].mean())
-print(df)
+# calculate multiple aggregate values
+category_report = df.groupby("Category").agg(
+    Total_ord = ("OrderID","count"),
+    Total_qty = ("Quantity","sum"),
+    Total_rev = ("Revenue","sum"),
+    Avg_order_revenue = ("Revenue","mean"),
+    Avg_unit_price = ("Price","mean") 
+)
+print(category_report.round(2))
+print("\n")
+#Overall summary
+print("Total Revenue: ", df["Revenue"].sum())
+print("Total qty sold: ", df["Quantity"].sum())
+print("Average Revenue per order: ", df["Revenue"].mean())
+print("Highest Order Revenue: ", df["Revenue"].max())
+print("Lowest Order Revenue: ", df["Revenue"].min())
+print("Total Orders: ", df["OrderID"].count())
 
-# identify duplicate records
-print(df.duplicated(subset=["Name"]))
