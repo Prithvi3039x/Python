@@ -197,3 +197,76 @@ print("Highest Order Revenue: ", df["Revenue"].max())
 print("Lowest Order Revenue: ", df["Revenue"].min())
 print("Total Orders: ", df["OrderID"].count())
 
+#Concatinating Dataframes
+group1 = pd.DataFrame({
+    "Name" : ["Swara","Bharat"],
+    "Marks" : [85,78]
+})
+
+group2 = pd.DataFrame({
+    "Name" : ["Charu","Dev"],
+    "Marks" : [65,95]
+})
+
+combined = pd.concat(
+    [group1,group2],
+    ignore_index=True
+)
+print(combined)
+
+
+students = pd.DataFrame({
+    "Rno" : [1,2,3],
+    "Name" : ["Ashish","Swara","Bharat"],
+})
+
+marks = pd.DataFrame({
+    "Rno" : [1,2,3],
+    "Python" : [85,78,50],
+    "DSA" : [84,88,95],
+    "ADBMS" : [94,81,59],
+    "IT" : [94,81,59]
+})
+
+result = pd.merge(
+    students,marks,on="Rno"
+)
+result2 = pd.merge(
+    students,marks,on="Rno",how="outer"
+)
+result3 = pd.merge(
+    students,marks,on="Rno",how="inner"
+)
+print(result)
+print()
+print(result2)
+print()
+print(result3)
+
+##-----------------------Date and Time ---------------##
+sensor_data = pd.DataFrame({
+    "Date" : [
+        "2026-12-01 09:00",
+        "2026-12-01 10:00",
+        "2026-12-01 11:00",
+        "2026-12-01 12:00",
+        "2026-12-02 09:00"
+    ],
+    "Temperature" : [25,30,31,29,31],
+    "Humidity" : [65,60,58,63,61]
+})
+
+sensor_data["Date"] = pd.to_datetime(sensor_data["Date"])
+print(sensor_data)
+print()
+sensor_data["Day"] = sensor_data["Date"].dt.day
+sensor_data["Hour"] = sensor_data["Date"].dt.hour
+sensor_data["Month"] = sensor_data["Date"].dt.month
+sensor_data["Year"] = sensor_data["Date"].dt.year
+print(sensor_data)
+
+sensor_data = ["DateOnly"] = sensor_data["Date"].dt.date
+daily_avg = sensor_data.groupby(
+    "DateOnly"
+)["Temparature"].mean()
+print(daily_avg)
