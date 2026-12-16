@@ -48,7 +48,7 @@ print(df)
 
 
 #Working with csv using pandas
-df = pd.read_csv("python_libraries\sales.csv")
+df = pd.read_csv("python_libraries/sales.csv")
 print(df)
 
 # exploring and understanding dataset
@@ -265,8 +265,19 @@ sensor_data["Month"] = sensor_data["Date"].dt.month
 sensor_data["Year"] = sensor_data["Date"].dt.year
 print(sensor_data)
 
-sensor_data = ["DateOnly"] = sensor_data["Date"].dt.date
+sensor_data["DateOnly"] = sensor_data["Date"].dt.date
 daily_avg = sensor_data.groupby(
     "DateOnly"
-)["Temparature"].mean()
+)["Temperature"].mean()
 print(daily_avg)
+
+df.groupby("Product")["Revenue"].sum().plot(
+    kind="bar",
+    title="Product wise Revenue"
+)
+
+sensor_data["Temperature"].plot(
+    kind="hist",
+    title="Temperature distribution",
+    bins=5
+)

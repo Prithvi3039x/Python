@@ -1,0 +1,41 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+students = np.array(["Charu","Bharat","Swara","Ashish","Rohan"])
+
+marks = np.array([
+    [55,43,44,75],
+    [45,35,86,98],
+    [56,89,57,63],
+    [78,85,96,88],
+    [88,58,79,84]
+])
+
+subjects = ["Python","DSA" ,"ADBMS","NT"]
+
+print(marks)
+print(subjects)
+
+sub_avg = marks.mean(axis=0)
+stud_avg = marks.mean(axis=1)
+
+print(f"Subject wise average : {sub_avg}")
+print(f"Student wise average : {stud_avg}")
+
+#Line graph - subject wise average
+plt.plot(
+    subjects,
+    sub_avg,
+    color = "blue",
+    marker = "*",
+    linestyle = "-.",
+    linewidth = 2,
+    markersize = 8
+)
+plt.title("Subject wise average")
+plt.xlabel("Subjects")
+plt.ylabel("Average marks")
+plt.ylim(0,100)
+plt.grid(True)
+plt.show()
+
