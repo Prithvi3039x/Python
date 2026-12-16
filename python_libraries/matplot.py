@@ -41,9 +41,9 @@ plt.show()
 
 #Bar chart - Student wise average
 plt.bar(
-    subjects,
-    sub_avg,
-    color = ["blue","green","orange","purple"]
+    students,
+    stud_avg,
+    color = ["blue","green","orange","purple","red"]
 )
 plt.title("Student wise average")
 plt.xlabel("Students")
@@ -51,3 +51,43 @@ plt.ylabel("Average marks")
 plt.ylim(0,100)
 plt.grid(True)
 plt.show()
+
+#multiple line plots
+plt.plot(
+    subjects,
+    marks[0],
+    marker="o",
+    label = "Charu"
+)
+plt.plot(
+    subjects,
+    marks[1],
+    marker="s",
+    label = "Bharat"
+)
+plt.plot(
+    subjects,
+    marks[2],
+    marker="^",
+    label = "Swara"
+)
+plt.plot(
+    subjects,
+    marks[3],
+    marker="d",
+    label = "Ashish"
+)
+plt.plot(
+    subjects,
+    marks[4],
+    marker="*",
+    label = "Rohan"
+)
+plt.title("Subject wise student performance")
+plt.xlabel("Subjects")
+plt.ylabel("Marks")
+plt.legend()
+plt.grid(True)
+plt.ylim(0,100)
+plt.show()
+
