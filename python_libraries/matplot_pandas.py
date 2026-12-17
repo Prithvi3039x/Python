@@ -43,3 +43,15 @@ cat_qty = df.groupby("Category")["Quantity"].sum()
 # plt.xlabel("Product price")
 # plt.ylabel("no. of Product")
 # plt.show()
+
+plt.scatter(
+    df["Quantity"],
+    df["Revenue"],
+    color="orange",
+    s=100
+)
+plt.title("Quantity vs Revenue")
+plt.xlabel("Quantity")
+plt.ylabel("Revenue")
+plt.grid(True)
+plt.show()
