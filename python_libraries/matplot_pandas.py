@@ -8,15 +8,26 @@ df["Revenue"] = df["Quantity"] * df["Price"]
 # print(df["Revenue"])
 
 cat_revenue = df.groupby("Category")["Revenue"].sum()
-print(cat_revenue)
+# print(cat_revenue)
 
-cat_revenue.plot(
-    kind="bar",
-    color="skyblue",
-    edgecolor="black"
+# cat_revenue.plot(
+#     kind="bar",
+#     color="skyblue",
+#     edgecolor="black"
+# )
+# plt.title("Category wise revenue")
+# plt.xlabel("Category")
+# plt.ylabel("Revenue")
+# plt.xticks(rotation=30)
+# plt.show()
+
+cat_qty = df.groupby("Category")["Quantity"].sum()
+plt.pie(
+    cat_qty,
+    labels=cat_qty.index,
+    autopct="%1.3f%%",
+    startangle=30,
+    # explode=2
 )
-plt.title("Category wise revenue")
-plt.xlabel("Category")
-plt.ylabel("Revenue")
-plt.xticks(rotation=30)
+plt.title("Category wise quantity sold")
 plt.show()
