@@ -120,3 +120,20 @@ print(f"Student wise average : {stud_avg}")
 # plt.grid(True)
 # plt.show()
 
+
+#---------Historgram-----------#
+
+all_marks = marks.flatten()
+plt.hist(
+    all_marks,
+    bins=5,
+    color="skyblue",
+    edgecolor = "black"
+
+)
+
+plt.title("Distribution of Student marks")
+plt.xlabel("Marks")
+plt.ylabel("Frequency")
+plt.grid(True)
+plt.show()
