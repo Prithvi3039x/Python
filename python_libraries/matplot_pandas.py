@@ -22,12 +22,24 @@ cat_revenue = df.groupby("Category")["Revenue"].sum()
 # plt.show()
 
 cat_qty = df.groupby("Category")["Quantity"].sum()
-plt.pie(
-    cat_qty,
-    labels=cat_qty.index,
-    autopct="%1.3f%%",
-    startangle=30,
-    # explode=2
-)
-plt.title("Category wise quantity sold")
-plt.show()
+# plt.pie(
+#     cat_qty,
+#     labels=cat_qty.index,
+#     autopct="%1.3f%%",
+#     startangle=30,
+#     # explode=2
+# )
+# plt.title("Category wise quantity sold")
+# plt.show()
+
+# plt.hist(
+#     df["Price"],
+#     bins=6,
+#     color="black",
+#     edgecolor="gold"
+# )
+
+# plt.title("Distribution of product pirce")
+# plt.xlabel("Product price")
+# plt.ylabel("no. of Product")
+# plt.show()
