@@ -1,0 +1,22 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("python_libraries/sales.csv")
+
+# print(df.head())
+df["Revenue"] = df["Quantity"] * df["Price"]
+# print(df["Revenue"])
+
+cat_revenue = df.groupby("Category")["Revenue"].sum()
+print(cat_revenue)
+
+cat_revenue.plot(
+    kind="bar",
+    color="skyblue",
+    edgecolor="black"
+)
+plt.title("Category wise revenue")
+plt.xlabel("Category")
+plt.ylabel("Revenue")
+plt.xticks(rotation=30)
+plt.show()
